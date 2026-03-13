@@ -1,0 +1,90 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部 Tab -->
+  <view class="feed-tabs">
+    <view class="tab {{feedType === 'following' ? 'active' : ''}}" bindtap="switchFeedType" data-type="following">
+      关注
+    </view>
+    <view class="tab {{feedType === 'nearby' ? 'active' : ''}}" bindtap="switchFeedType" data-type="nearby">
+      附近
+    </view>
+    <view class="tab {{feedType === 'all' ? 'active' : ''}}" bindtap="switchFeedType" data-type="all">
+      全部
+    </view>
+  </view>
+
+  <!-- 动态列表 -->
+  <view class="posts-list">
+    <block wx:for="{{posts}}" wx:key="_id">
+      <view class="post-card card" index="{{index}}" data-post-id="{{item.id}}">
+        <!-- 用户信息 -->
+        <view class="user-info" bindtap="viewUser" data-user-id="{{item.user.id}}">
+          <image class="avatar avatar-sm" src="{{item.user.avatar}}" mode="aspectFill"></image>
+          <view class="user-detail">
+            <text class="nickname">{{item.user.nickname}}</text>
+            <text class="time-ago">{{item.time_ago}}</text>
+            <view class="post-meta" wx:if="{{item.scene_label || item.state_label}}">
+              <text class="scene-tag" wx:if="{{item.scene_label}}">{{item.scene_label}}</text>
+              <text class="divider" wx:if="{{item.scene_label && item.state_label}}">·</text>
+              <text class="state-tag" wx:if="{{item.state_label}}">{{item.state_label}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 内容 -->
+        <view class="post-content">
+          <text>{{item.content}}</text>
+        </view>
+
+        <!-- 图片 -->
+        <view class="post-images" wx:if="{{item.images.length > 0}}">
+          <block wx:for="{{item.images}}" wx:for-item="img" wx:key="url">
+            <image
+              class="post-image {{item.images.length === 1 ? 'single' : ''}}"
+              src="{{img.url}}"
+              mode="aspectFill"
+              lazy-load
+              bindtap="previewImage"
+              data-images="{{item.images}}"
+              data-current="{{img.url}}"
+            ></image>
+          </block>
+        </view>
+
+        <!-- 地点信息 -->
+        <view class="post-location" wx:if="{{item.location}}">
+          <text class="location-icon">📍</text>
+          <text class="location-name">{{item.location.name}}</text>
+        </view>
+
+        <!-- 底部操作栏 -->
+        <view class="post-actions">
+          <view class="action-item" bindtap="toggleLike" data-post-id="{{item.id}}" data-index="{{index}}">
+            <text class="icon {{item.is_liked ? 'liked' : ''}}">♥</text>
+            <text class="count">{{item.likes_count || '赞'}}</text>
+          </view>
+          <view class="action-item" bindtap="viewComments" data-post-id="{{item.id}}">
+            <text class="icon">💬</text>
+            <text class="count">{{item.comments_count || '评论'}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 加载状态 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && posts.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+    <view class="empty" wx:if="{{posts.length === 0 && !loading}}">
+      <text>暂无动态，快去发布吧~</text>
+    </view>
+  </view>
+
+  <!-- 悬浮发布按钮 -->
+  <view class="fab" bindtap="goToPublish">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

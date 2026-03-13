@@ -1,0 +1,43 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <!-- Logo 区域 -->
+  <view class="logo-section">
+    <image class="logo" src="/assets/logo.png" mode="aspectFit"></image>
+    <text class="app-name">喝了么</text>
+    <text class="slogan">喝酒人的社交圈</text>
+  </view>
+
+  <!-- 主按钮 -->
+  <view class="action-section">
+    <!-- 协议勾选 -->
+    <view class="agreement-section">
+      <checkbox-group bindchange="onAgreeChange">
+        <label class="agreement-label">
+          <checkbox value="agree" checked="{{agreed}}" />
+          <text class="agreement-text">我已阅读并同意</text>
+          <text class="link" bindtap="showUserAgreement">《用户协议》</text>
+          <text class="agreement-text">和</text>
+          <text class="link" bindtap="showPrivacyPolicy">《隐私政策》</text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <button
+      class="btn-primary login-btn {{agreed ? '' : 'disabled'}}"
+      bindtap="handleGetUserProfile"
+      disabled="{{!agreed || loading}}"
+      loading="{{loading}}"
+    >
+      {{loading ? '登录中...' : '微信一键登录'}}
+    </button>
+
+    <text class="hint" wx:if="{{!agreed}}">请先勾选协议</text>
+    <text class="hint" wx:else>点击登录即表示同意上述协议</text>
+  </view>
+
+  <!-- 用户信息预览 -->
+  <view class="user-info-section" wx:if="{{hasUserInfo}}">
+    <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    <text class="user-nickname">{{userInfo.nickName}}</text>
+  </view>
+</view>

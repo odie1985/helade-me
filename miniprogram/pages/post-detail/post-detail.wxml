@@ -1,0 +1,85 @@
+<!--pages/post-detail/post-detail.wxml-->
+<view class="container" wx:if="{{post}}">
+  <!-- 动态内容 -->
+  <view class="post-section card">
+    <view class="post-header">
+      <image class="avatar avatar-md" src="{{post.user.avatar}}" mode="aspectFill" bindtap="viewUser" data-user-id="{{post.user.id}}"></image>
+      <view class="user-info">
+        <text class="nickname">{{post.user.nickname}}</text>
+        <text class="time-ago">{{post.time_ago}}</text>
+      </view>
+    </view>
+
+    <view class="post-content">{{post.content}}</view>
+
+    <view class="post-images" wx:if="{{post.images && post.images.length > 0}}">
+      <block wx:for="{{post.images}}" wx:for-item="img" wx:key="url">
+        <image
+          class="post-image {{post.images.length === 1 ? 'single' : ''}}"
+          src="{{img.url}}"
+          mode="aspectFill"
+          bindtap="previewImage"
+          data-images="{{post.images}}"
+          data-current="{{img.url}}"
+        ></image>
+      </block>
+    </view>
+
+    <view class="post-footer">
+      <button class="action-btn" bindtap="toggleLike">
+        <text class="icon {{post.is_liked ? 'liked' : ''}}">♥</text>
+        <text>{{post.likes_count || '赞'}}</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 评论列表 -->
+  <view class="comments-section">
+    <view class="section-title">评论 ({{post.comments_count}})</view>
+
+    <view class="comments-list">
+      <block wx:for="{{comments}}" wx:key="id">
+        <view class="comment-item">
+          <image class="avatar avatar-sm" src="{{item.user.avatar}}" mode="aspectFill"></image>
+          <view class="comment-content">
+            <view class="comment-header">
+              <text class="nickname">{{item.user.nickname}}</text>
+              <text class="time">{{item.time_ago}}</text>
+            </view>
+            <text class="text">{{item.content}}</text>
+            <view class="comment-actions">
+              <text class="reply-btn" bindtap="showCommentInput" data-comment-id="{{item.id}}" data-nickname="{{item.user.nickname}}">回复</text>
+              <text class="delete-btn" wx:if="{{item.user.id === post.user.id}}" bindtap="deleteComment" data-comment-id="{{item.id}}">删除</text>
+            </view>
+
+            <!-- 子评论（暂时不支持） -->
+          </view>
+        </view>
+      </block>
+
+      <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+      <view class="no-more" wx:if="{{!hasMore && comments.length > 0}}">没有更多了</view>
+      <view class="empty" wx:if="{{comments.length === 0 && !loading}}">还没有评论，来说点什么吧~</view>
+    </view>
+  </view>
+
+  <!-- 底部评论输入栏 -->
+  <view class="comment-bar">
+    <input
+      class="comment-input"
+      placeholder="说点什么..."
+      value="{{commentInput}}"
+      bindinput="onCommentInput"
+      focus="{{showCommentInput}}"
+      confirm-type="send"
+      bindconfirm="submitComment"
+    />
+    <button class="send-btn" bindtap="submitComment" disabled="{{!commentInput.trim()}}">发送</button>
+  </view>
+</view>
+
+<!-- 回复提示 -->
+<view class="replying-hint" wx:if="{{showCommentInput && replyingTo}}">
+  回复 @{{replyingTo.nickname}}
+  <text class="cancel" bindtap="hideCommentInput">取消</text>
+</view>

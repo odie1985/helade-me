@@ -1,0 +1,79 @@
+<!--pages/publish/publish.wxml-->
+<view class="container">
+  <!-- 图片上传 -->
+  <view class="section image-section">
+    <view class="images-grid">
+      <block wx:for="{{images}}" wx:key="index">
+        <view class="image-item">
+          <image class="preview-image" src="{{item}}" mode="aspectFill"></image>
+          <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">×</view>
+        </view>
+      </block>
+
+      <view class="add-image" wx:if="{{images.length < maxImages}}" bindtap="chooseImage">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加图片</text>
+        <text class="count-hint">{{images.length}}/{{maxImages}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文字内容 -->
+  <view class="section">
+    <textarea
+      class="content-input"
+      placeholder="分享你的喝酒时刻..."
+      maxlength="500"
+      value="{{content}}"
+      bindinput="onContentInput"
+      auto-height
+    ></textarea>
+    <view class="char-count">{{content.length}}/500</view>
+  </view>
+
+  <!-- 喝酒场景 -->
+  <view class="section">
+    <view class="form-label">喝酒场景 *</view>
+    <picker class="form-picker" mode="selector" range="{{drinkScenes}}" range-key="label" value="{{selectedDrinkScene}}" bindchange="onDrinkSceneChange">
+      <view class="picker-value">
+        {{selectedDrinkScene !== null ? drinkScenes[selectedDrinkScene].label : '请选择场景'}}
+      </view>
+    </picker>
+  </view>
+
+  <!-- 喝酒状态 -->
+  <view class="section">
+    <view class="form-label">喝酒状态 *</view>
+    <picker class="form-picker" mode="selector" range="{{drinkStates}}" range-key="label" value="{{selectedDrinkState}}" bindchange="onDrinkStateChange">
+      <view class="picker-value">
+        {{selectedDrinkState !== null ? drinkStates[selectedDrinkState].label : '请选择状态'}}
+      </view>
+    </picker>
+  </view>
+
+  <!-- 地点 -->
+  <view class="section">
+    <view class="form-label">地点（可选）</view>
+    <view class="location-picker" bindtap="getLocation">
+      <text wx:if="{{location}}">{{location.name}} - {{location.address}}</text>
+      <text wx:else class="placeholder">点击获取当前位置</text>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button
+      class="btn-submit"
+      bindtap="submit"
+      disabled="{{submitting || !content.trim()}}"
+      loading="{{submitting}}"
+    >
+      {{submitting ? '发布中...' : '发布动态'}}
+    </button>
+  </view>
+
+  <!-- 健康提示 -->
+  <view class="disclaimer">
+    <text>理性饮酒，禁止酒驾</text>
+  </view>
+</view>

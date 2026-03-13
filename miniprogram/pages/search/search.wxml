@@ -1,0 +1,42 @@
+<!--pages/search/search.wxml-->
+<view class="container">
+  <!-- 搜索框（仅搜索用户时显示） -->
+  <view class="search-bar" wx:if="{{type === 'users'}}">
+    <view class="search-input-wrap">
+      <input
+        class="search-input"
+        placeholder="搜索用户昵称"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="handleSearch"
+      />
+      <button class="search-btn" bindtap="handleSearch" disabled="{{searching}}">
+        {{searching ? '搜索中...' : '搜索'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 结果列表 -->
+  <view class="results-list">
+    <block wx:for="{{results}}" wx:key="id">
+      <view class="user-card card" bindtap="viewUser" data-user-id="{{item.id}}">
+        <image class="avatar avatar-md" src="{{item.avatar || '/assets/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="nickname">{{item.nickname}}</text>
+          <text class="drink-level">{{item.drink_level}}</text>
+        </view>
+        <view class="followers-count">
+          <text>粉丝: {{item.followers_count || 0}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty" wx:if="{{results.length === 0 && !searching && !loading}}">
+      <text wx:if="{{type === 'users'}}">暂无搜索结果</text>
+      <text wx:else>暂无数据</text>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+    <view class="no-more" wx:if="{{!hasMore && results.length > 0}}">没有更多了</view>
+  </view>
+</view>

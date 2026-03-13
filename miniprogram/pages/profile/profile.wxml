@@ -1,0 +1,75 @@
+<!--pages/profile/profile.wxml-->
+<view class="profile-page">
+  <!-- 头部信息 -->
+  <view class="profile-header">
+    <image class="avatar avatar-lg" src="{{userInfo.avatar || '/assets/default-avatar.png'}}" mode="aspectFill"></image>
+    <view class="user-info">
+      <text class="nickname">{{userInfo.nickname}}</text>
+      <view class="tags">
+        <text class="tag drink-level">{{userInfo.drink_level}}</text>
+      </view>
+      <text class="bio" wx:if="{{userInfo.bio}}">{{userInfo.bio}}</text>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-bar">
+    <view class="stat-item" bindtap="viewPosts">
+      <text class="stat-value">{{userInfo.posts_count || 0}}</text>
+      <text class="stat-label">动态</text>
+    </view>
+    <view class="stat-item" bindtap="viewFollowers">
+      <text class="stat-value">{{userInfo.followers_count || 0}}</text>
+      <text class="stat-label">粉丝</text>
+    </view>
+    <view class="stat-item" bindtap="viewFollowing">
+      <text class="stat-value">{{userInfo.following_count || 0}}</text>
+      <text class="stat-label">关注</text>
+    </view>
+  </view>
+
+  <!-- 我的动态（仅个人主页） -->
+  <view class="my-posts" wx:if="{{myProfile}}">
+    <view class="section-title">我的动态</view>
+    <view class="posts-list">
+      <block wx:for="{{posts}}" wx:key="_id">
+        <view class="post-item" bindtap="viewPostDetail" data-post-id="{{item.id}}">
+          <image class="post-thumb" src="{{item.images[0] || '/assets/placeholder.png'}}" mode="aspectFill"></image>
+          <view class="post-info">
+            <text class="post-content">{{item.content}}</text>
+            <view class="post-meta">
+              <text>{{item.likes_count}} 赞 · {{item.comments_count}} 评论</text>
+              <text class="post-time">{{item.time_ago}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view class="empty" wx:if="{{posts.length === 0 && !loading}}">
+        <text>还没有发布动态</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 工具（仅个人主页） -->
+  <view class="tools" wx:if="{{myProfile}}">
+    <view class="section-title">工具</view>
+    <view class="tool-list">
+      <view class="tool-item" bindtap="goToTodo">
+        <text class="tool-name">待办清单</text>
+        <text class="tool-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮（他人主页） -->
+  <view class="actions" wx:if="{{!myProfile}}">
+    <button class="btn-follow" bindtap="toggleFollow">
+      {{userInfo.is_following ? '已关注' : '关注'}}
+    </button>
+  </view>
+
+  <!-- 退出登录（仅个人主页） -->
+  <view class="logout-section" wx:if="{{myProfile}}">
+    <button class="btn-logout" bindtap="handleLogout">退出登录</button>
+  </view>
+</view>

@@ -1,0 +1,204 @@
+/* pages/publish/publish.wxss */
+.container {
+  padding: 14px;
+  padding-bottom: 100px; /* 为底部留出更多空间 */
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.section {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+/* 图片上传 */
+.image-section {
+  padding: 12px;
+}
+
+.images-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.image-item {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.add-image {
+  width: 100px;
+  height: 100px;
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+}
+
+.add-icon {
+  font-size: 32px;
+  margin-bottom: 4px;
+}
+
+.add-text {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.count-hint {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* 内容输入 */
+.content-input {
+  width: 100%;
+  min-height: 120px;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 8px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 6px;
+}
+
+/* 表单元素 */
+.form-label {
+  font-size: 14px; /* 与按钮字体一致 */
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 10px;
+}
+
+.form-input,
+.form-picker {
+  width: 100%;
+  height: 48px; 
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 14px; /* 与按钮字体一致 */
+  background: #f9fafb;
+  box-sizing: border-box;
+}
+
+.form-picker:focus,
+.form-input:focus {
+  border-color: #6366f1;
+  background: white;
+}
+
+.form-picker .picker-value {
+  line-height: 48px; /* 与高度一致，垂直居中 */
+  color: #1f2937;
+  font-size: 14px; /* 增大字体 */
+}
+
+.form-picker .placeholder {
+  color: #9ca3af;
+}
+
+.location-picker {
+  min-height: 48px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  background: #f9fafb;
+  color: #1f2937;
+  box-sizing: border-box;
+  font-size: 14px; /* 统一字体 */
+}
+
+.location-picker .placeholder {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* 提交按钮 */
+.submit-section {
+  margin-top: 24px;
+  position: sticky;
+  bottom: 0;
+  background: #f5f5f5;
+  padding: 12px 0;
+}
+
+.btn-submit {
+  width: 100%;
+  height: 50px;
+  background-color: #6366f1;
+  color: white;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btn-submit[disabled] {
+  background-color: #c7d2fe;
+  color: white;
+  box-shadow: none;
+}
+
+/* 免责声明 */
+.disclaimer {
+  text-align: center;
+  padding: 20px 14px 14px;
+  font-size: 12px;
+  color: #ef4444;
+  line-height: 1.5;
+}
+
+/* 增大 Picker 下拉选项字体 */
+picker-view {
+  font-size: 14px !important;
+}
+
+picker-view .picker-item {
+  font-size: 14px !important;
+  line-height: 56px !important;
+  height: 56px !important;
+}
+
